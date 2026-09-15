@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Give — Saturday Night Life</title>
+<meta name="description" content="Support Saturday Night Life — where your gift goes and how to give.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fbf5ec; --ink:#2b2118; --muted:#7a6b5c; --line:#e9dcc9;
+    --accent:#bd5b2e; --accent-deep:#8f3f1e; --accent-soft:#f4e3d3; --paper:#fffdf9;
+    --maxw:760px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:'Karla', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  h1,h2{font-family:'Fraunces', Georgia, serif; font-weight:600; line-height:1.15; margin:0;}
+  a{color:inherit;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+
+  nav{
+    position:sticky; top:0; z-index:30;
+    background:rgba(251,245,236,0.9); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .inner{
+    max-width:1080px; margin:0 auto; padding:0 28px;
+    display:flex; align-items:center; justify-content:space-between; height:68px;
+  }
+  nav .brand{font-family:'Fraunces', serif; font-weight:600; font-size:1.15rem; text-decoration:none;}
+  nav .brand span{color:var(--accent);}
+  nav a.back{text-decoration:none; font-size:0.88rem; font-weight:500; color:var(--muted);}
+  nav a.back:hover{color:var(--accent);}
+
+  header{padding:80px 0 50px;}
+  .eyebrow{
+    font-size:0.8rem; letter-spacing:0.16em; text-transform:uppercase;
+    color:var(--accent); font-weight:700; margin-bottom:18px;
+  }
+  h1{font-size:clamp(2.2rem, 5vw, 3rem);}
+  main p{font-size:1.05rem; margin:0 0 18px;}
+
+  .card{
+    background:var(--accent-soft); border-radius:6px; padding:32px;
+    margin:36px 0;
+  }
+  .card h2{font-size:1.3rem; margin-bottom:12px; color:var(--accent-deep);}
+  .card p{margin:0; color:var(--ink);}
+  .card a.email{
+    display:inline-block; margin-top:16px; text-decoration:none;
+    border-bottom:1px solid var(--accent); padding-bottom:2px; font-weight:500;
+  }
+
+  ul.uses{margin:0 0 32px; padding-left:20px;}
+  ul.uses li{margin-bottom:8px; font-size:1.02rem;}
+
+  footer{padding:56px 0; border-top:1px solid var(--line); margin-top:40px;}
+  footer .muted{color:var(--muted); font-size:0.85rem;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="inner">
+    <a class="brand" href="index.html">Saturday <span>Night</span> Life</a>
+    <a class="back" href="index.html">&larr; Back to site</a>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Support SNL</div>
+    <h1>Give toward what God's doing here.</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <p>
+      Saturday Night Life runs on borrowed living rooms, donated snacks, and
+      students showing up early to set up chairs. It costs very little to run —
+      but the little it does cost (retreats, worship gear, food for a hundred-plus
+      people some weeks) is covered entirely by people who believe in what's
+      happening here.
+    </p>
+
+    <ul class="uses">
+      <li>Retreats and camps, like the trip that started all of this</li>
+      <li>Food and supplies for weekly gatherings</li>
+      <li>Worship equipment for the band</li>
+      <li>Bibles and materials for students who don't have one yet</li>
+    </ul>
+
+    <div class="card">
+      <h2>Giving link coming soon</h2>
+      <p>
+        We're still setting up a proper way to give online. If you'd like to
+        support SNL right now, reach out and we'll point you to the best way to
+        do that today.
+      </p>
+      <a class="email" href="mailto:satnightlife@gmail.com">satnightlife@gmail.com</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="muted">Saturday Night Life &middot; San Jose, CA</div>
+  </div>
+</footer>
+
+</body>
+</html>
