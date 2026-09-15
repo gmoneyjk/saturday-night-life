@@ -12,7 +12,7 @@
   :root{
     --bg:#fbf5ec; --ink:#2b2118; --muted:#7a6b5c; --line:#e9dcc9;
     --accent:#bd5b2e; --accent-deep:#8f3f1e; --accent-soft:#f4e3d3; --paper:#fffdf9;
-    --ok:#4a7a4e; --err:#96341f; --err-bg:#f6e0dc; --maxw:720px;
+    --maxw:720px;
   }
   *{box-sizing:border-box;}
   body{
@@ -48,42 +48,20 @@
 
   .explainer{
     background:var(--accent-soft); border-radius:6px; padding:22px 24px;
-    margin:28px 0 44px; font-size:0.95rem;
+    margin:28px 0 36px; font-size:0.95rem;
   }
   .explainer b{color:var(--accent-deep);}
 
-  #banner{
-    display:none; margin:0 0 22px; padding:14px 18px; border-radius:6px;
-    font-size:0.9rem; font-weight:500;
+  .form-embed{
+    border:1px solid var(--line); border-radius:6px; overflow:hidden;
+    background:var(--paper);
   }
-  #banner.show{display:block;}
-  #banner.info{background:var(--accent-soft); color:var(--accent-deep);}
-  #banner.ok{background:#e5efe6; color:var(--ok);}
-  #banner.error{background:var(--err-bg); color:var(--err);}
-
-  form{display:flex; flex-direction:column; gap:16px; margin-bottom:12px;}
-  form[hidden]{display:none;}
-  label{font-size:0.85rem; font-weight:600; color:var(--accent-deep); margin-bottom:6px; display:block;}
-  input, select{
-    width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:4px;
-    font-family:inherit; font-size:1rem; background:var(--paper); color:var(--ink);
+  .form-embed iframe{
+    display:block; width:100%; height:1250px; border:none;
   }
-  input:focus, select:focus{outline:2px solid var(--accent); outline-offset:1px;}
-  select:disabled{color:var(--muted);}
-
-  button.submit{
-    align-self:flex-start;
-    background:var(--ink); color:var(--paper); border:none; border-radius:4px;
-    padding:13px 26px; font-size:0.95rem; font-weight:700; cursor:pointer;
-    font-family:inherit; transition:background 0.15s ease;
-  }
-  button.submit:hover{background:var(--accent);}
-  button.submit:disabled{background:var(--line); color:var(--muted); cursor:not-allowed;}
-
-  #loading, #empty{color:var(--muted); font-size:0.95rem; padding:20px 0;}
 
   .fallback{
-    margin-top:36px; padding-top:22px; border-top:1px solid var(--line);
+    margin-top:32px; padding-top:22px; border-top:1px solid var(--line);
     font-size:0.88rem; color:var(--muted);
   }
   .fallback a{border-bottom:1px solid var(--accent); text-decoration:none; font-weight:500; color:var(--ink);}
@@ -106,8 +84,8 @@
     <h1>Open your home for a night.</h1>
     <p>
       SNL meets every Saturday, 6:30–10 PM, and it only happens because
-      students open up their homes for it. Pick an open date below and
-      request it — we'll follow up to confirm.
+      students open up their homes for it. Fill out the form below to
+      request a date — we'll follow up to confirm.
     </p>
   </div>
 </header>
@@ -120,166 +98,17 @@
     30–100+ students, so anywhere that can hold a crowd works.
   </div>
 
-  <div id="banner"></div>
-  <div id="loading">Loading open dates...</div>
-
-  <form id="host-form" hidden>
-    <div>
-      <label for="date">Saturday</label>
-      <select id="date" name="date" required></select>
-    </div>
-    <div>
-      <label for="name">Your name</label>
-      <input type="text" id="name" name="name" maxlength="60" required>
-    </div>
-    <div>
-      <label for="contact">Instagram handle or email</label>
-      <input type="text" id="contact" name="contact" maxlength="80" required>
-    </div>
-    <button type="submit" class="submit">Request this date</button>
-  </form>
-
-  <div id="empty" hidden>
-    All the upcoming Saturdays are spoken for right now — email us below and
-    we'll let you know when a date opens up.
+  <div class="form-embed">
+    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfsM0c_xnYKPAcP0oOMSed4tccdwkFBPvtRbIiX8LPeJK6KWg/viewform?embedded=true" title="Host a Saturday request form">Loading form…</iframe>
   </div>
 
   <div class="fallback">
     Questions, or don't see a date that works?
-    Email <a href="mailto:satnightlife@gmail.com">satnightlife@gmail.com</a>.
+    Email <a href="mailto:saturdaynightlifesnl@gmail.com">saturdaynightlifesnl@gmail.com</a>.
   </div>
 </main>
 
 <footer>Saturday Night Life &middot; San Jose, CA</footer>
-
-<script>
-(function () {
-  // SheetDB endpoint backing this form. Get yours at sheetdb.io after
-  // connecting your Google Sheet, then replace the URL below.
-  const SHEET_API = 'https://sheetdb.io/api/v1/REPLACE_WITH_YOUR_SHEETDB_ID';
-  const WEEKS_AHEAD = 10;
-
-  const form = document.getElementById('host-form');
-  const dateSelect = document.getElementById('date');
-  const loadingEl = document.getElementById('loading');
-  const emptyEl = document.getElementById('empty');
-  const banner = document.getElementById('banner');
-
-  function showBanner(msg, type) {
-    banner.textContent = msg;
-    banner.className = 'show ' + type;
-  }
-
-  function upcomingSaturdays(n) {
-    const dates = [];
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const day = today.getDay();
-    let offset = (6 - day + 7) % 7;
-    if (offset === 0 && today.getDay() !== 6) offset = 7;
-    const first = new Date(today);
-    first.setDate(today.getDate() + offset);
-    for (let i = 0; i < n; i++) {
-      const d = new Date(first);
-      d.setDate(first.getDate() + i * 7);
-      dates.push(d);
-    }
-    return dates;
-  }
-
-  function dateKey(d) {
-    return d.toISOString().slice(0, 10);
-  }
-
-  function formatDate(d) {
-    return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
-  }
-
-  async function loadOpenDates() {
-    const allDates = upcomingSaturdays(WEEKS_AHEAD);
-
-    if (SHEET_API.includes('REPLACE_WITH_YOUR_SHEETDB_ID')) {
-      loadingEl.hidden = true;
-      showBanner('This form isn\'t connected yet — email satnightlife@gmail.com to request a date.', 'error');
-      return;
-    }
-
-    let taken = [];
-    try {
-      const res = await fetch(SHEET_API, { cache: 'no-store' });
-      if (!res.ok) throw new Error('bad response');
-      const rows = await res.json();
-      taken = rows.map((r) => (r.Date || r.date || '').slice(0, 10));
-    } catch (e) {
-      loadingEl.hidden = true;
-      showBanner('Couldn\'t load the schedule right now — email satnightlife@gmail.com to request a date.', 'error');
-      return;
-    }
-
-    const open = allDates.filter((d) => !taken.includes(dateKey(d)));
-
-    loadingEl.hidden = true;
-
-    if (open.length === 0) {
-      emptyEl.hidden = false;
-      return;
-    }
-
-    dateSelect.innerHTML = '';
-    open.forEach((d) => {
-      const opt = document.createElement('option');
-      opt.value = dateKey(d);
-      opt.textContent = formatDate(d);
-      dateSelect.appendChild(opt);
-    });
-    form.hidden = false;
-  }
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const submitBtn = form.querySelector('.submit');
-    const name = document.getElementById('name').value.trim();
-    const contact = document.getElementById('contact').value.trim();
-    const date = dateSelect.value;
-
-    if (!name || !contact || !date) return;
-
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Sending...';
-
-    try {
-      const res = await fetch(SHEET_API, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          data: {
-            Date: date,
-            Name: name,
-            Contact: contact,
-            Submitted: new Date().toISOString(),
-          },
-        }),
-      });
-      if (!res.ok) throw new Error('bad response');
-
-      showBanner('You\'re requesting ' + formatDate(new Date(date + 'T00:00:00')) + ' — we\'ll follow up to confirm. Thanks!', 'ok');
-      form.hidden = true;
-
-      const opt = dateSelect.querySelector('option[value="' + date + '"]');
-      if (opt) opt.remove();
-      if (dateSelect.options.length === 0) {
-        emptyEl.hidden = false;
-      }
-    } catch (err) {
-      showBanner('Something went wrong sending that — email satnightlife@gmail.com and we\'ll add you manually.', 'error');
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Request this date';
-    }
-  });
-
-  loadOpenDates();
-})();
-</script>
 
 </body>
 </html>

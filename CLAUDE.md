@@ -18,4 +18,4 @@ python -m http.server 8000
 - `index.html` — the entire site (HTML/CSS/JS inline, one file, no dependencies besides Google Fonts).
 - `images/` — real photos pulled from the group's Instagram (`@saturdaynight.life`). Filenames describe content (`hero-group.png`, `lake-retreat.png`, etc.) rather than being generic; keep that convention if more are added.
 - Mission statement and founding story are hard-coded into the HTML as the group's actual, verified text (from the Instagram bio/About-Us post and the org's own mission statement) — don't rephrase or "improve" this copy without checking with the site owner, since it's an organization's official language, not a placeholder.
-- Contact/meeting details (`satnightlife@gmail.com`, Saturdays 6-10 PM) are real and load-bearing — verify before changing.
+- Contact/meeting details (`saturdaynightlifesnl@gmail.com`, Saturdays 6-10 PM) are real and load-bearing — verify before changing.
