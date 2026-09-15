@@ -59,8 +59,39 @@
     background:var(--ink); color:var(--paper); padding:9px 18px; border-radius:3px;
   }
   nav .links a.cta:hover{background:var(--accent);}
+
+  .menu-toggle{
+    display:none;
+    background:none; border:none; cursor:pointer;
+    padding:8px; margin-right:4px;
+    align-items:center; justify-content:center;
+  }
+  .menu-toggle svg{display:block; width:22px; height:22px; color:var(--ink);}
+
+  .mobile-menu{
+    display:none;
+    position:absolute; top:100%; left:0; right:0;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+    box-shadow:0 12px 24px rgba(43,33,24,0.1);
+    flex-direction:column;
+    padding:8px 28px 20px;
+  }
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{
+    text-decoration:none; color:var(--ink); font-weight:500; font-size:1rem;
+    padding:14px 0; border-bottom:1px solid var(--line);
+  }
+  .mobile-menu a:last-child{border-bottom:none;}
+  .mobile-menu a:hover{color:var(--accent);}
+
   @media (max-width:640px){
     nav .links a:not(.cta){display:none;}
+    .menu-toggle{display:flex;}
+  }
+  @media (max-width:400px){
+    nav .brand{font-size:0.95rem; white-space:nowrap;}
+    nav .links a.cta{padding:8px 14px; font-size:0.82rem;}
   }
 
   /* hero */
@@ -219,6 +250,17 @@
       <a href="host.html">Host</a>
       <a class="cta" href="https://www.instagram.com/saturdaynight.life/" target="_blank" rel="noopener">Follow us</a>
     </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">About</a>
+    <a href="#gather">Gather</a>
+    <a href="#join">Join Us</a>
+    <a href="giving.html">Give</a>
+    <a href="host.html">Host</a>
+    <a href="https://www.instagram.com/saturdaynight.life/" target="_blank" rel="noopener">Follow us</a>
   </div>
 </nav>
 
@@ -337,6 +379,27 @@
 </footer>
 
 <script>
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  function closeMenu() {
+    mobileMenu.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  }
+
+  menuToggle.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  mobileMenu.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeMenu));
+
+  document.addEventListener('click', (e) => {
+    if (!mobileMenu.classList.contains('open')) return;
+    if (mobileMenu.contains(e.target) || menuToggle.contains(e.target)) return;
+    closeMenu();
+  });
+
   const revealEls = document.querySelectorAll('.reveal');
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => {
