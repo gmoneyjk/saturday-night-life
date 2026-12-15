@@ -187,6 +187,13 @@
   /* gallery */
   #gather h2{font-size:clamp(1.8rem, 4vw, 2.4rem); margin-bottom:8px;}
   #gather .sub{color:var(--muted); max-width:560px; margin-bottom:44px;}
+  .instagram-pair{
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:clamp(6px,1.5vw,18px); margin:18px auto 0; max-width:760px;
+    background:#191718; border-radius:4px; overflow:hidden;
+  }
+  .instagram-pair img{height:auto; align-self:center;}
+  .instagram-source{text-align:center; margin:12px 0 0; font-size:1rem;}
   .gallery{
     display:grid;
     grid-template-columns:repeat(3, 1fr);
@@ -337,6 +344,11 @@
         <img src="images/backyard-night.jpg" alt="Students gathered together outdoors at night">
       </figure>
     </div>
+    <div class="instagram-pair">
+      <img loading="lazy" src="images/saturday-sign.jpg" alt="Two students making a sign that reads Give thanks to the Lord">
+      <img loading="lazy" src="images/worship-and-fellowship.jpg" alt="Three snapshots of friends sharing food, spending time together and worshipping at SNL">
+    </div>
+    <p class="instagram-source"><a href="https://www.instagram.com/p/Dgk9IKlksSf/" target="_blank" rel="noopener">See the original post on Instagram</a></p>
   </div>
 </section>
 
