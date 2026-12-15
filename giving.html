@@ -46,7 +46,7 @@
     nav a.back{font-size:0.8rem;}
   }
 
-  header{padding:80px 0 50px;}
+  header{padding:44px 0 22px;}
   .eyebrow{
     font-size:0.8rem; letter-spacing:0.16em; text-transform:uppercase;
     color:var(--accent); font-weight:700; margin-bottom:18px;
@@ -55,15 +55,14 @@
   main p{font-size:1.05rem; margin:0 0 18px;}
 
   .card{
-    background:var(--accent-soft); border-radius:6px; padding:32px;
-    margin:36px 0;
+    background:var(--accent-soft); border-radius:6px; padding:clamp(18px, 5vw, 32px);
+    margin:0 0 22px; border-left:4px solid var(--accent);
   }
-  .card h2{font-size:1.3rem; margin-bottom:12px; color:var(--accent-deep);}
   .card p{margin:0; color:var(--ink);}
-  .card a.email{
-    display:inline-block; margin-top:16px; text-decoration:none;
-    border-bottom:1px solid var(--accent); padding-bottom:2px; font-weight:500;
-  }
+  .card p + p{margin-top:18px;}
+  .payee{font-size:1.5rem; color:var(--accent-deep);}
+  .email{overflow-wrap:anywhere;}
+  main h2{font-size:1.5rem; margin:36px 0 14px;}
 
   ul.uses{margin:0 0 32px; padding-left:20px;}
   ul.uses li{margin-bottom:8px; font-size:1.02rem;}
@@ -84,12 +83,26 @@
 <header>
   <div class="wrap">
     <div class="eyebrow">Support SNL</div>
-    <h1>Give toward what God's doing here.</h1>
+    <h1>Give by mail</h1>
   </div>
 </header>
 
 <main>
   <div class="wrap">
+    <div class="card">
+      <p>Make checks payable to<br><strong class="payee">Sat Night Lifee</strong></p>
+      <p><strong>Mail your check to</strong><br>
+        Manna Deo Foundation<br>
+        Attn: Sat Night Life<br>
+        5669 Snell Ave Ste 372<br>
+        San Jose, CA 95123
+      </p>
+    </div>
+
+    <p><strong>Online giving is coming soon.</strong> For now, please give by mail.</p>
+    <p>Questions? <a class="email" href="mailto:saturdaynightlifesnl@gmail.com">saturdaynightlifesnl@gmail.com</a></p>
+
+    <h2>What your gift supports</h2>
     <p>
       Saturday Night Life runs on borrowed living rooms, donated snacks, and
       students showing up early to set up chairs. It costs very little to run —
@@ -105,19 +118,6 @@
       <li>Bibles and materials for students who don't have one yet</li>
     </ul>
 
-    <div class="card">
-      <h2>Give by mail</h2>
-      <p>Online giving is temporarily unavailable. You can still support SNL by mailing a check.</p>
-      <p style="margin-top:1rem">Make checks payable to <strong>Sat Night Lifee</strong>.</p>
-      <p style="margin-top:1rem"><strong>Mail your check to</strong><br>
-        Manna Deo Foundation<br>
-        Attn: Sat Night Life<br>
-        5669 Snell Ave Ste 372<br>
-        San Jose, CA 95123
-      </p>
-      <p style="margin-top:1rem">Questions about giving? Email us.</p>
-      <a class="email" href="mailto:saturdaynightlifesnl@gmail.com">saturdaynightlifesnl@gmail.com</a>
-    </div>
   </div>
 </main>
 
