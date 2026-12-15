@@ -188,7 +188,7 @@
   #gather h2{font-size:clamp(1.8rem, 4vw, 2.4rem); margin-bottom:8px;}
   #gather .sub{color:var(--muted); max-width:560px; margin-bottom:44px;}
   /* Positions use the width of the album as their unit. */
-  .album{position:relative;container-type:inline-size;aspect-ratio:100/137;}
+  .album{position:relative;container-type:inline-size;aspect-ratio:100/151;}
   .album figure{
     margin:0;position:absolute;left:var(--x);top:var(--y);width:var(--w);
     transform:rotate(var(--tilt));filter:drop-shadow(0 4px 5px #39241729);
@@ -199,27 +199,32 @@
   .album .cut img{height:auto;max-width:none;}
   .lights{--x:1%;--y:0cqw;--w:55%;--tilt:-3deg;--ratio:1.79;}
   .lights img{width:137%;left:-18.5%;top:-101%;}
-  .sign{--x:55%;--y:3cqw;--w:44%;--tilt:4deg;--ratio:66/78;z-index:2;}
+  .sign{--x:54%;--y:1cqw;--w:46%;--tilt:4deg;--ratio:66/78;z-index:2;}
   .sign img{width:151.515%;left:-25.76%;top:-14.1%;}
-  .fire{--x:3%;--y:31cqw;--w:51%;--tilt:2deg;--ratio:1.7;}
+  .fire{--x:1%;--y:30cqw;--w:54%;--tilt:2deg;--ratio:1.7;}
   .fire img,.friends img{width:100%;left:0;}
   .fire img{top:0;}
   .strip{--x:1%;--y:63cqw;--w:13.5%;--tilt:3deg;--ratio:.198;z-index:3;}
   .strip img{width:505%;left:-202.5%;top:0;}
   .milestone{--x:15%;--y:61cqw;--w:36%;--tilt:-4deg;--ratio:1.64;}
   .album figcaption{text-align:center;font:italic clamp(.875rem,1.6cqw,1.1rem)/1.2 Georgia,serif;padding:.6em 0 .25em;}
-  .trio{--x:48%;--y:57cqw;--w:54%;--tilt:-2deg;}
+  .trio{--x:46%;--y:52cqw;--w:59%;--tilt:-2deg;}
   .trio img{height:auto;
     clip-path:polygon(6% 8%,40.5% 7.9%,40.8% 49.2%,6.3% 49.6%,6% 8%,
       55.5% 13.8%,89.5% 19.6%,82.1% 60.4%,61% 56.8%,63.2% 92.6%,
       28.9% 95.4%,26% 53.9%,48% 52.4%,55.5% 13.8%,6% 8%);
   }
-  .indoors{--x:15%;--y:88cqw;--w:37%;--tilt:3deg;--ratio:1.6;}
-  .yard{--x:14%;--y:110cqw;--w:39%;--tilt:-3deg;--ratio:1.65;}
-  .friends{--x:52%;--y:110cqw;--w:47%;--tilt:3deg;--ratio:2.93;}
+  .indoors{--x:14%;--y:87cqw;--w:39%;--tilt:3deg;--ratio:1.6;}
+  .yard{--x:1%;--y:129cqw;--w:34%;--tilt:-3deg;--ratio:1.65;}
+  .friends{--x:14%;--y:110cqw;--w:53%;--tilt:3deg;--ratio:2.93;}
   .friends img{bottom:0;}
+  .dusk{--x:33%;--y:128cqw;--w:37%;--tilt:2deg;--ratio:1.88;}
+  .circle{--x:66%;--y:107cqw;--w:33%;--tilt:-4deg;--ratio:.84;}
+  .dusk img,.circle img{width:100%;left:0;filter:brightness(1.55);}
+  .album .dusk img{top:0;width:128%;left:-14%;}
+  .album .circle img{bottom:0;width:211%;left:-60%;}
   @media(max-width:700px){
-    .album{aspect-ratio:100/224;}
+    .album{aspect-ratio:100/246;}
     .album .print{padding:1.2cqw;}
     .lights{--w:87%;--x:2%;}
     .strip{--x:81%;--y:7cqw;--w:18%;}
@@ -229,7 +234,10 @@
     .milestone{--x:0%;--y:111cqw;--w:48%;}
     .indoors{--x:40%;--y:144cqw;--w:59%;}
     .yard{--x:1%;--y:159cqw;--w:49%;--ratio:1.4;}
-    .friends{--x:10%;--y:191cqw;--w:87%;}
+    .friends{--x:1%;--y:192cqw;--w:67%;}
+    .circle{--x:67%;--y:183cqw;--w:32%;--ratio:.87;}
+    .dusk{--x:17%;--y:215cqw;--w:68%;--ratio:2.4;}
+    .album .dusk img{width:100%;left:0;}
   }
   /* join details */
   #join{background:var(--ink); color:var(--paper);}
@@ -360,6 +368,8 @@
       <figure class="indoors print"><div class="frame"><img loading="lazy" src="images/big-gathering.jpg" alt="Students gathered in a living room"></div></figure>
       <figure class="yard print"><div class="frame"><img loading="lazy" src="images/backyard-night.jpg" alt="Students gathered on the lawn at night"></div></figure>
       <figure class="friends print cut"><div class="frame"><img loading="lazy" src="images/firepit.jpg" alt="Friends talking under the backyard lights"></div></figure>
+      <figure class="dusk print cut"><div class="frame"><img loading="lazy" src="images/night-by-the-fire.jpg" alt="Friends chatting beneath a canopy of string lights"></div></figure>
+      <figure class="circle print cut"><div class="frame"><img loading="lazy" src="images/night-by-the-fire.jpg" alt="Students sitting together around the fire at night"></div></figure>
     </div>
   </div>
 </section>
