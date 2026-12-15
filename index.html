@@ -187,6 +187,19 @@
   /* gallery */
   #gather h2{font-size:clamp(1.8rem, 4vw, 2.4rem); margin-bottom:8px;}
   #gather .sub{color:var(--muted); max-width:560px; margin-bottom:44px;}
+  .snapshots{
+    display:grid; grid-template-columns:1fr 1fr; align-items:center;
+    max-width:840px; margin:24px auto 0;
+    filter:drop-shadow(0 4px 6px rgba(43,33,24,.14));
+  }
+  .snapshots img{height:auto;}
+  /* Clip the dark margins just inside the white print borders. */
+  .snapshots img:first-child{clip-path:inset(11% 17% 11% 17%);}
+  .snapshots img:last-child{
+    clip-path:polygon(6% 8%,40.5% 7.9%,40.8% 49.2%,6.3% 49.6%,6% 8%,
+      55.5% 13.8%,89.5% 19.6%,82.1% 60.4%,61% 56.8%,63.2% 92.6%,
+      28.9% 95.4%,26% 53.9%,48% 52.4%,55.5% 13.8%,6% 8%);
+  }
   .gallery{
     display:grid;
     grid-template-columns:repeat(3, 1fr);
@@ -336,6 +349,10 @@
       <figure>
         <img src="images/backyard-night.jpg" alt="Students gathered together outdoors at night">
       </figure>
+    </div>
+    <div class="snapshots">
+      <img loading="lazy" width="1080" height="1080" src="images/saturday-sign.jpg" alt="Two students making a Give Thanks sign">
+      <img loading="lazy" width="1080" height="1080" src="images/worship-and-fellowship.jpg" alt="Three snapshots of friends sharing food, spending time together and worshipping at SNL">
     </div>
   </div>
 </section>
